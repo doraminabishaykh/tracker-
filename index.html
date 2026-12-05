@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#6d5bd0">
+<title>My 48 Lecture Tracker</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#242238;background:#f6f4fc}
+*{box-sizing:border-box}body{margin:0;padding:18px;max-width:720px;margin:auto}
+header{background:#fff;border-radius:20px;padding:20px;box-shadow:0 3px 15px #21134a12}
+h1{font-size:1.35rem;margin:0 0 6px}.muted{color:#77748b;font-size:.9rem}
+.big{font-size:2rem;font-weight:800;color:#5946b8;margin-top:12px}
+.track{height:12px;background:#e8e5f3;border-radius:20px;overflow:hidden;margin:8px 0}
+#bar{height:100%;width:0;background:#269b65;transition:width .2s}
+section{background:#fff;border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 2px 10px #21134a0c}
+h2{font-size:1.05rem;margin:0 0 12px}
+.item{border:1px solid #eeecf4;border-radius:12px;padding:10px 12px;margin:8px 0}
+label{display:flex;align-items:center;gap:10px;font-weight:600}
+input{width:20px;height:20px;accent-color:#269b65}
+.stamp{font-size:.78rem;color:#268454;margin:6px 0 0 30px}
+button{border:0;border-radius:12px;padding:12px 14px;font-size:.95rem;font-weight:650;background:#5946b8;color:white;margin:5px 5px 5px 0}
+button.secondary{background:#eae7f7;color:#40347e}button.danger{background:#fff0f0;color:#a52d38}
+footer{font-size:.8rem;color:#77748b;padding:8px 2px 24px}
+</style>
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" href="icon-192.png">
+</head>
+<body>
+<header>
+<h1>My Final Exam — 48 Lecture Tracker</h1>
+<div class="muted">Tick a lecture when you finish. Date and time are saved on this phone.</div>
+<div class="big"><span id="count">0</span> / 48</div>
+<div class="track"><div id="bar"></div></div>
+<div class="muted" id="remaining">48 lectures remaining</div>
+</header>
+<main id="subjects"></main>
+<section>
+<h2>Backup</h2>
+<div class="muted">Your progress stays in this browser on this device. Export a backup if you might clear browser data or change phones.</div>
+<button id="export">Download backup</button>
+<button class="secondary" id="importBtn">Restore backup</button>
+<input type="file" id="importFile" accept="application/json" hidden>
+<button class="danger" id="reset">Reset all progress</button>
+</section>
+<footer>Tip: On Android Chrome, use ⋮ → Add to Home screen to keep a shortcut on your phone. Keep this HTML file too; reopening it in the same browser should show your saved progress.</footer>
+<script>
+const subjects = ["Geostatistics","Active Remote Sensing","Multidisciplinary RS & GIS","Database Management System","Application of ICT","Entrepreneurship"];
+const KEY = "my48LectureTracker_v1";
+let records = {};
+try { records = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch(e) { records = {}; }
+const $ = id => document.getElementById(id);
+function save(){ localStorage.setItem(KEY, JSON.stringify(records)); render(); }
+function render(){
+  const host=$("subjects"); host.innerHTML="";
+  subjects.forEach((subject,si)=>{
+    const section=document.createElement("section");
+    const done=Array.from({length:8},(_,j)=>records[`${si}-${j+1}`]).filter(Boolean).length;
+    const h=document.createElement("h2"); h.textContent=`${subject} — ${done}/8`; section.appendChild(h);
+    for(let n=1;n<=8;n++){
+      const key=`${si}-${n}`, stamp=records[key];
+      const item=document.createElement("div"); item.className="item";
+      const label=document.createElement("label");
+      const cb=document.createElement("input"); cb.type="checkbox"; cb.checked=!!stamp;
+      cb.addEventListener("change",()=>{
+        if(cb.checked) records[key]=new Date().toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short"});
+        else delete records[key];
+        save();
+      });
+      const text=document.createElement("span"); text.textContent=`Lecture ${n}`;
+      label.append(cb,text); item.appendChild(label);
+      if(stamp){const p=document.createElement("div");p.className="stamp";p.textContent=`✓ Completed: ${stamp}`;item.appendChild(p);}
+      section.appendChild(item);
+    }
+    host.appendChild(section);
+  });
+  const count=Object.keys(records).length;
+  $("count").textContent=count; $("bar").style.width=(count/48*100)+"%";
+  $("remaining").textContent=`${48-count} lectures remaining · ${Math.round(count/48*100)}% complete`;
+}
+$("export").onclick=()=>{
+ const blob=new Blob([JSON.stringify(records,null,2)],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="my-lecture-tracker-backup.json";a.click();URL.revokeObjectURL(a.href);
+};
+$("importBtn").onclick=()=>$("importFile").click();
+$("importFile").onchange=async e=>{
+ const f=e.target.files[0]; if(!f)return;
+ try{const data=JSON.parse(await f.text()); if(!data||typeof data!=="object"||Array.isArray(data))throw 0;records=data;save();alert("Backup restored.");}
+ catch(err){alert("Could not read that backup file.");}
+ e.target.value="";
+};
+$("reset").onclick=()=>{if(confirm("Clear all 48 lecture ticks and timestamps?")){records={};save();}};
+render();
+</script>
+<script>
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+}
+</script>
+</body>
+</html>
