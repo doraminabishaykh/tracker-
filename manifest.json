@@ -1,12 +1,11 @@
 {
-  "name": "My 48 Lecture Tracker",
-  "short_name": "Lecture Tracker",
-  "start_url": "./index.html",
+  "name": "My Life Tracker",
+  "short_name": "Life Tracker",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f6f4fc",
   "theme_color": "#6d5bd0",
-  "description": "Track 48 exam lectures with completion dates and times.",
   "icons": [
     {
       "src": "icon-192.png",

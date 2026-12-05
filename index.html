@@ -1,103 +1,99 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#6d5bd0">
-<title>My 48 Lecture Tracker</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#6d5bd0"><title>My Life Tracker</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
-:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#242238;background:#f6f4fc}
-*{box-sizing:border-box}body{margin:0;padding:18px;max-width:720px;margin:auto}
-header{background:#fff;border-radius:20px;padding:20px;box-shadow:0 3px 15px #21134a12}
-h1{font-size:1.35rem;margin:0 0 6px}.muted{color:#77748b;font-size:.9rem}
-.big{font-size:2rem;font-weight:800;color:#5946b8;margin-top:12px}
-.track{height:12px;background:#e8e5f3;border-radius:20px;overflow:hidden;margin:8px 0}
-#bar{height:100%;width:0;background:#269b65;transition:width .2s}
-section{background:#fff;border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 2px 10px #21134a0c}
-h2{font-size:1.05rem;margin:0 0 12px}
-.item{border:1px solid #eeecf4;border-radius:12px;padding:10px 12px;margin:8px 0}
-label{display:flex;align-items:center;gap:10px;font-weight:600}
-input{width:20px;height:20px;accent-color:#269b65}
-.stamp{font-size:.78rem;color:#268454;margin:6px 0 0 30px}
-button{border:0;border-radius:12px;padding:12px 14px;font-size:.95rem;font-weight:650;background:#5946b8;color:white;margin:5px 5px 5px 0}
-button.secondary{background:#eae7f7;color:#40347e}button.danger{background:#fff0f0;color:#a52d38}
-footer{font-size:.8rem;color:#77748b;padding:8px 2px 24px}
-</style>
-<link rel="manifest" href="manifest.json">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="icon" href="icon-192.png">
-</head>
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#29253d;background:#f6f4fc}
+*{box-sizing:border-box}body{margin:0 auto;max-width:760px;padding:16px 14px 30px}
+header{background:linear-gradient(135deg,#6d5bd0,#927fe8);color:white;border-radius:22px;padding:20px;box-shadow:0 5px 18px #35247720}
+h1{font-size:1.45rem;margin:0 0 5px}.sub{opacity:.9;font-size:.9rem}
+.summary{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:16px}
+.stat{background:#ffffff22;border:1px solid #ffffff35;border-radius:14px;padding:11px}.stat b{display:block;font-size:1.25rem}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:14px 0}
+nav button{padding:11px 3px;font-size:.84rem}
+button{border:0;border-radius:12px;padding:11px 13px;font-weight:700;background:#6553c7;color:white;cursor:pointer}
+button.alt{background:#ece9fa;color:#493b91}button.red{background:#fff0f0;color:#a13b49}
+nav button.active{background:#5140a9;color:white}
+.panel{display:none;background:white;border-radius:18px;padding:16px;margin:10px 0;box-shadow:0 2px 12px #21134a0d}
+.panel.active{display:block}h2{font-size:1.12rem;margin:0 0 12px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1;min-width:0}
+input,select{width:100%;padding:12px;border:1px solid #ded9ee;border-radius:11px;font:inherit;background:white;color:#29253d;margin:5px 0}
+label{font-size:.88rem;font-weight:650;display:block;margin-top:8px}
+.entry{border:1px solid #eeeaf7;border-radius:13px;padding:11px;margin:9px 0;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.entry small{display:block;color:#77728c;margin-top:3px}.muted{color:#77728c;font-size:.88rem}
+.progress{height:10px;background:#eae7f4;border-radius:20px;overflow:hidden;margin:8px 0 12px}.fill{height:100%;background:#43a77b;width:0}
+.big{font-size:1.7rem;font-weight:800;color:#5946b8}
+.pill{font-size:.78rem;color:#55469d;background:#f0edff;border-radius:20px;padding:5px 8px}
+footer{font-size:.78rem;color:#77728c;margin:18px 3px}
+</style></head>
 <body>
-<header>
-<h1>My Final Exam — 48 Lecture Tracker</h1>
-<div class="muted">Tick a lecture when you finish. Date and time are saved on this phone.</div>
-<div class="big"><span id="count">0</span> / 48</div>
-<div class="track"><div id="bar"></div></div>
-<div class="muted" id="remaining">48 lectures remaining</div>
-</header>
-<main id="subjects"></main>
-<section>
-<h2>Backup</h2>
-<div class="muted">Your progress stays in this browser on this device. Export a backup if you might clear browser data or change phones.</div>
-<button id="export">Download backup</button>
-<button class="secondary" id="importBtn">Restore backup</button>
-<input type="file" id="importFile" accept="application/json" hidden>
-<button class="danger" id="reset">Reset all progress</button>
-</section>
-<footer>Tip: On Android Chrome, use ⋮ → Add to Home screen to keep a shortcut on your phone. Keep this HTML file too; reopening it in the same browser should show your saved progress.</footer>
+<header><h1>My Life Tracker ✨</h1><div class="sub">One place for your daily goals and progress.</div>
+<div class="summary">
+ <div class="stat"><span>Water today</span><b id="sumWater">0 ml</b></div>
+ <div class="stat"><span>Exercise today</span><b id="sumExercise">0 min</b></div>
+ <div class="stat"><span>Study today</span><b id="sumStudy">0 done</b></div>
+ <div class="stat"><span>Money balance</span><b id="sumMoney">Rs 0</b></div>
+</div></header>
+<nav>
+<button class="active" data-tab="water">💧 Water</button><button data-tab="exercise">🏃 Activity</button><button data-tab="study">📚 Studies</button><button data-tab="money">💰 Money</button>
+</nav>
+<section class="panel active" id="water"><h2>💧 Water tracker</h2><div class="muted">Record each glass or bottle. Set your own daily target.</div>
+<label>Daily target (ml)</label><input id="waterGoal" type="number" min="1" value="2000">
+<div class="big" id="waterTotal">0 / 2000 ml</div><div class="progress"><div class="fill" id="waterBar"></div></div>
+<div class="row"><button id="addGlass">+ 250 ml</button><button class="alt" id="addBottle">+ 500 ml</button></div>
+<label>Custom amount (ml)</label><div class="row"><input id="waterCustom" type="number" placeholder="e.g. 300"><button id="addCustomWater">Add water</button></div>
+<div id="waterList"></div></section>
+<section class="panel" id="exercise"><h2>🏃 Activity tracker</h2><div class="muted">Log any movement or exercise you choose.</div>
+<label>Activity</label><input id="activityName" placeholder="e.g. Walking, cycling, stretching">
+<label>Duration (minutes)</label><input id="activityMinutes" type="number" min="1" placeholder="e.g. 20">
+<button id="addActivity">Save activity</button><div id="exerciseList"></div></section>
+<section class="panel" id="study"><h2>📚 Study tracker</h2><div class="muted">Add subjects, lectures, assignments or revision tasks and tick them when complete.</div>
+<label>Subject / task</label><input id="studyName" placeholder="e.g. Geostatistics — Lecture 1">
+<button id="addStudy">Add study task</button><div id="studyProgress" class="muted"></div><div id="studyList"></div></section>
+<section class="panel" id="money"><h2>💰 Money tracker</h2><div class="muted">Keep a simple record of money received and spent.</div>
+<div class="row"><div><span class="muted">Income</span><div class="big" id="incomeTotal">Rs 0</div></div><div><span class="muted">Expenses</span><div class="big" id="expenseTotal">Rs 0</div></div></div>
+<label>Type</label><select id="moneyType"><option value="income">Money received</option><option value="expense">Money spent</option></select>
+<label>Amount (Rs)</label><input id="moneyAmount" type="number" min="1" placeholder="e.g. 500">
+<label>Note</label><input id="moneyNote" placeholder="e.g. Lunch, savings, allowance">
+<button id="addMoney">Save transaction</button><div id="moneyList"></div></section>
+<section class="panel" style="display:block"><h2>Backup & data</h2><div class="muted">Your entries are saved in this browser on this device. Download a backup regularly, especially before changing phones or clearing browser data.</div>
+<div class="row"><button id="export">Download backup</button><button class="alt" id="importBtn">Restore backup</button></div><input type="file" id="importFile" accept="application/json" hidden>
+<button class="red" id="clearToday">Clear today's entries</button></section>
+<footer>Private to this device/browser. No account or internet connection is needed after the app has loaded.</footer>
 <script>
-const subjects = ["Geostatistics","Active Remote Sensing","Multidisciplinary RS & GIS","Database Management System","Application of ICT","Entrepreneurship"];
-const KEY = "my48LectureTracker_v1";
-let records = {};
-try { records = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch(e) { records = {}; }
-const $ = id => document.getElementById(id);
-function save(){ localStorage.setItem(KEY, JSON.stringify(records)); render(); }
+const KEY='myLifeTracker_v1';const today=()=>new Date().toISOString().slice(0,10);
+let data={waterGoal:2000,water:[],exercise:[],study:[],money:[]};
+try{const old=JSON.parse(localStorage.getItem(KEY)||'null');if(old)data={...data,...old}}catch(e){}
+const $=id=>document.getElementById(id), save=()=>{localStorage.setItem(KEY,JSON.stringify(data));render()};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.panel[id]').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.tab).classList.add('active')});
+function todayItems(k){return data[k].filter(x=>x.date===today())}
+function addWater(ml){if(!Number.isFinite(ml)||ml<=0)return;data.water.push({id:Date.now(),ml,date:today(),time:new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})});save()}
+$('waterGoal').value=data.waterGoal;
+$('waterGoal').onchange=()=>{data.waterGoal=Math.max(1,+$('waterGoal').value||2000);save()};
+$('addGlass').onclick=()=>addWater(250);$('addBottle').onclick=()=>addWater(500);$('addCustomWater').onclick=()=>{addWater(+$('waterCustom').value);$('waterCustom').value=''};
+$('addActivity').onclick=()=>{let name=$('activityName').value.trim(),minutes=+$('activityMinutes').value;if(!name||minutes<=0)return alert('Enter an activity and its duration.');data.exercise.push({id:Date.now(),name,minutes,date:today()});$('activityName').value='';$('activityMinutes').value='';save()};
+$('addStudy').onclick=()=>{let name=$('studyName').value.trim();if(!name)return alert('Enter a subject or task.');data.study.push({id:Date.now(),name,done:false,date:today()});$('studyName').value='';save()};
+$('addMoney').onclick=()=>{let amount=+$('moneyAmount').value,note=$('moneyNote').value.trim();if(amount<=0)return alert('Enter an amount greater than zero.');data.money.push({id:Date.now(),type:$('moneyType').value,amount,note,date:today()});$('moneyAmount').value='';$('moneyNote').value='';save()};
+function list(host,items,formatter,remove){host.innerHTML='';if(!items.length){host.innerHTML='<p class="muted">Nothing recorded yet today.</p>';return}items.slice().reverse().forEach(x=>{let d=document.createElement('div');d.className='entry';let left=document.createElement('div');left.innerHTML=formatter(x);let btn=document.createElement('button');btn.className='red';btn.textContent='×';btn.setAttribute('aria-label','Delete entry');btn.onclick=()=>{remove(x.id);save()};d.append(left,btn);host.append(d)})}
 function render(){
-  const host=$("subjects"); host.innerHTML="";
-  subjects.forEach((subject,si)=>{
-    const section=document.createElement("section");
-    const done=Array.from({length:8},(_,j)=>records[`${si}-${j+1}`]).filter(Boolean).length;
-    const h=document.createElement("h2"); h.textContent=`${subject} — ${done}/8`; section.appendChild(h);
-    for(let n=1;n<=8;n++){
-      const key=`${si}-${n}`, stamp=records[key];
-      const item=document.createElement("div"); item.className="item";
-      const label=document.createElement("label");
-      const cb=document.createElement("input"); cb.type="checkbox"; cb.checked=!!stamp;
-      cb.addEventListener("change",()=>{
-        if(cb.checked) records[key]=new Date().toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short"});
-        else delete records[key];
-        save();
-      });
-      const text=document.createElement("span"); text.textContent=`Lecture ${n}`;
-      label.append(cb,text); item.appendChild(label);
-      if(stamp){const p=document.createElement("div");p.className="stamp";p.textContent=`✓ Completed: ${stamp}`;item.appendChild(p);}
-      section.appendChild(item);
-    }
-    host.appendChild(section);
-  });
-  const count=Object.keys(records).length;
-  $("count").textContent=count; $("bar").style.width=(count/48*100)+"%";
-  $("remaining").textContent=`${48-count} lectures remaining · ${Math.round(count/48*100)}% complete`;
+ let w=todayItems('water').reduce((s,x)=>s+x.ml,0),e=todayItems('exercise').reduce((s,x)=>s+x.minutes,0),s=todayItems('study').filter(x=>x.done).length;
+ let income=data.money.filter(x=>x.type==='income').reduce((a,x)=>a+x.amount,0),expense=data.money.filter(x=>x.type==='expense').reduce((a,x)=>a+x.amount,0);
+ $('sumWater').textContent=w+' ml';$('sumExercise').textContent=e+' min';$('sumStudy').textContent=s+' done';$('sumMoney').textContent='Rs '+(income-expense).toLocaleString();
+ $('waterGoal').value=data.waterGoal;$('waterTotal').textContent=`${w} / ${data.waterGoal} ml`;$('waterBar').style.width=Math.min(100,w/data.waterGoal*100)+'%';
+ list($('waterList'),todayItems('water'),x=>`<b>${x.ml} ml</b><small>${x.time||''}</small>`,id=>data.water=data.water.filter(x=>x.id!==id));
+ list($('exerciseList'),todayItems('exercise'),x=>`<b>${escapeHtml(x.name)}</b><small>${x.minutes} minutes</small>`,id=>data.exercise=data.exercise.filter(x=>x.id!==id));
+ let st=todayItems('study');$('studyProgress').textContent=`${st.filter(x=>x.done).length} of ${st.length} tasks completed today`;
+ $('studyList').innerHTML='';st.forEach(x=>{let d=document.createElement('div');d.className='entry';let label=document.createElement('label');label.style.margin=0;let cb=document.createElement('input');cb.type='checkbox';cb.checked=x.done;cb.style.width='20px';cb.onchange=()=>{x.done=cb.checked;save()};let span=document.createElement('span');span.textContent=x.name;span.style.textDecoration=x.done?'line-through':'none';label.append(cb,span);let del=document.createElement('button');del.className='red';del.textContent='×';del.onclick=()=>{data.study=data.study.filter(y=>y.id!==x.id);save()};d.append(label,del);$('studyList').append(d)});
+ $('incomeTotal').textContent='Rs '+income.toLocaleString();$('expenseTotal').textContent='Rs '+expense.toLocaleString();
+ list($('moneyList'),todayItems('money'),x=>`<b>${x.type==='income'?'+':'−'} Rs ${x.amount.toLocaleString()}</b><small>${escapeHtml(x.note||x.type)}</small>`,id=>data.money=data.money.filter(x=>x.id!==id));
 }
-$("export").onclick=()=>{
- const blob=new Blob([JSON.stringify(records,null,2)],{type:"application/json"});
- const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="my-lecture-tracker-backup.json";a.click();URL.revokeObjectURL(a.href);
-};
-$("importBtn").onclick=()=>$("importFile").click();
-$("importFile").onchange=async e=>{
- const f=e.target.files[0]; if(!f)return;
- try{const data=JSON.parse(await f.text()); if(!data||typeof data!=="object"||Array.isArray(data))throw 0;records=data;save();alert("Backup restored.");}
- catch(err){alert("Could not read that backup file.");}
- e.target.value="";
-};
-$("reset").onclick=()=>{if(confirm("Clear all 48 lecture ticks and timestamps?")){records={};save();}};
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('export').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-life-tracker-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(!x||!Array.isArray(x.water)||!Array.isArray(x.study))throw 0;data={...data,...x};save();alert('Backup restored.')}catch(err){alert('That backup file could not be read.')}e.target.value=''};
+$('clearToday').onclick=()=>{if(confirm("Delete today's water, activity, study and money entries?")){for(let k of ['water','exercise','study','money'])data[k]=data[k].filter(x=>x.date!==today());save()}};
 render();
-</script>
-<script>
-if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
-}
-</script>
-</body>
-</html>
+</script><script>if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
+</body></html>
